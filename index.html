@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brown Jacket - Premium Personal Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+        .poster-container {
+            width: 720px;
+            min-height: 960px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #0A1931 0%, #172A46 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(255, 255, 255, 0.02) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.02) 75%, transparent 75%, transparent);
+            background-size: 100%, 100%, 20px 20px;
+            z-index: 1;
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(212, 175, 55, 0.7);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+        }
+        .profile-image-container:hover .profile-image {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+        }
+        .profile-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #ffffff, #D4AF37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        .tagline {
+            font-size: 22px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+        .sections-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            flex-grow: 1;
+        }
+        .section {
+            background-color: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        .section:hover::before {
+            transform: translateX(0);
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+        }
+        .section-title i {
+            margin-right: 12px;
+            color: #D4AF37;
+            font-size: 20px;
+        }
+        .section-content {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .section-content ul {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+        .section-content li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .section-content li::before {
+            content: '•';
+            color: #D4AF37;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+        .highlight {
+            color: #D4AF37;
+            font-weight: 500;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 35px;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-link:hover {
+            background-color: rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+        }
+        .social-link i {
+            font-size: 20px;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover i {
+            color: #D4AF37;
+        }
+        .contact-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #D4AF37, #f5d87f);
+            color: #0A1931;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        .premium-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #D4AF37, #f5d87f);
+            color: #0A1931;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="background-pattern"></div>
+        <div class="premium-badge">Premium Design</div>
+        <div class="content">
+            <div class="hero-section">
+                <div class="profile-image-container">
+                    <div class="profile-ring"></div>
+                    <img src="https://cdn.discordapp.com/avatars/1323655677671116820/35803e45b835a88ec1d20ded1915c463.webp?size=1024" alt="Brown Jacket Profile" class="profile-image">
+                </div>
+                <h1 class="name">Brown Jacket</h1>
+                <h2 class="tagline">Elevated Personal Landing Page</h2>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sections-container">
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-user"></i>
+                        About Me
+                    </h3>
+                    <div class="section-content">
+                        <p>Welcome to my exclusive digital space. I'm <span class="highlight">Brown Jacket</span>, crafting exceptional experiences with precision and creativity.</p>
+                        <ul>
+                            <li>Elite background & expertise</li>
+                            <li>Curated personal interests</li>
+                            <li>Premium current projects</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-award"></i>
+                        Signature Skills
+                    </h3>
+                    <div class="section-content">
+                        <ul>
+                            <li><span class="highlight">Excellence</span>: Unmatched quality delivery</li>
+                            <li><span class="highlight">Innovation</span>: Cutting-edge solutions</li>
+                            <li><span class="highlight">Precision</span>: Meticulous attention to detail</li>
+                        </ul>
+                        <a href="#" class="contact-button">Connect With Me</a>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-briefcase"></i>
+                        Portfolio
+                    </h3>
+                    <div class="section-content">
+                        <p>Curated selection of distinguished work:</p>
+                        <ul>
+                            <li>Premium Project 1: Exclusive solution</li>
+                            <li>Signature Project 2: Bespoke creation</li>
+                            <li>Elite Project 3: Tailored excellence</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">
+                        <i class="fas fa-phone-alt"></i>
+                        Contact
+                    </h3>
+                    <div class="section-content">
+                        <p>For exclusive collaborations and premium inquiries:</p>
+                        <ul>
+                            <li>Email: contact@brownjacket.com</li>
+                            <li>Social: @brownjacket</li>
+                            <li>Location: Exclusive access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
